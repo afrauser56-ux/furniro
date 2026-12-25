@@ -1,102 +1,152 @@
-# Furniro — Furniture E-commerce Template
 
-Furniro is a clean, modern furniture store template built with [Next.js](https://nextjs.org),
-[Hummingbird React](https://react.hbui.dev) and [Tailwind CSS](https://tailwindcss.com).
+Furniro — Furniture Store Frontend
 
-## Features
+Project README
 
-- **Home page**: hero with a new-collection card, "Browse The Range" categories, product grid with hover
-  actions, room-inspiration slider, #FuniroFurniture photo collage and footer with newsletter sign-up.
-- **Shop page**: all products with a filter drawer (category, price range, on sale, new arrivals), sorting,
-  products per page, grid/list view and pagination. The state lives in the URL (`/shop?category=dining&sort=price-asc`),
-  so results can be bookmarked and shared and the back button works.
-- **Product pages** (one per product, `/product/<id>`): photo gallery, rating, size and colour options,
-  quantity, add to cart / compare, share links, Description / Additional Information / Reviews tabs and
-  related products.
-- **Cart**: a slide-in mini cart from the header icon and a full cart page with editable quantities and totals.
-- **Product comparison**: up to three products side by side (general, product, dimensions and warranty specs),
-  filled from the "Compare" buttons or the "Add A Product" picker.
-- **Checkout**: billing form with validation (country-aware province field), order summary from the cart,
-  payment method choice and an order confirmation. Demo only — connect `onSubmit` to your order API.
-- **Contact**: address, phone and opening hours with a validated contact form (demo submit).
-- **404 page** in the same style.
-- **Working store basics**: add to cart (with a header badge and toast), wishlist ("Like") and compare lists,
-  kept in the browser so they survive a reload.
-- **Fully responsive**, from phones to wide screens, with a slide-in mobile menu.
-- **Accessible**: product actions open on hover, keyboard focus or tap; the slider works with buttons, dots,
-  swipe and arrow keys; motion respects "reduce motion".
-- **Static export**: `pnpm build` writes plain HTML/CSS/JS to `out/` — host it anywhere, no Node server needed.
+Project Overview
 
-## Quick start
+A responsive furniture e-commerce frontend built with Next.js, TypeScript, and Tailwind CSS. This project is part of my frontend development practice, where I explore modern React and Next.js workflows while working with a complete furniture-store interface.
 
-Requires Node.js 20.9+ and pnpm (npm or yarn also work).
+Furniro presents a modern online furniture shopping experience. Visitors can browse products, view product details, filter and sort the catalogue, and manage a shopping cart, wishlist, and product comparison list.
 
-```bash
+The project is based on the free Furniro template by ThemeWagon. The existing template implementation is used as the starting point for learning and further development; it should not be mistaken for a design or application built entirely from scratch.
+
+Features
+
+Home page — furniture collections, category browsing, featured products, room inspiration, and image gallery.
+
+Shop page — product filtering, sorting, grid/list views, and pagination.
+
+URL-based filters — shop filter and sorting state is represented in the URL, making views easier to bookmark and share.
+
+Product details — product images, descriptions, specifications, reviews, and related products.
+
+Shopping cart — add products, update quantities, and view cart totals.
+
+Wishlist — save favourite products in the browser.
+
+Product comparison — compare up to three products.
+
+Checkout demo — billing form, order summary, payment-method selection, and confirmation flow.
+
+Contact page — contact information and a demo contact form.
+
+Responsive interface — layouts for mobile, tablet, and desktop screens.
+
+Static export — build the frontend as static files for hosting.
+
+Tech Stack
+
+Next.js — React framework and application routing
+
+TypeScript — type-safe JavaScript
+
+Tailwind CSS — styling and responsive layouts
+
+Hummingbird React — UI components and interface interactions
+
+Lucide — icons
+
+localStorage — browser-side persistence for cart, wishlist, and comparison data
+
+pnpm — package management
+
+Getting Started
+
+Requirements
+
+Node.js 20.9 or later
+
+pnpm
+
+Installation
+
+Clone the repository and install its dependencies:
+
+git clone <your-repository-url>
+cd furniro
 pnpm install
-pnpm dev        # http://localhost:3000/furniro
-pnpm build      # static site in out/
-pnpm preview    # serve out/ at http://localhost:4313/furniro/
-```
 
-Upload the contents of `out/` to your host.
+Run the development server
 
-### Serving from a different folder
+pnpm dev
 
-The site is built for `https://your-domain.com/furniro/`. To serve it from the domain root or another
-folder, change `basePath` in `next.config.ts` (e.g. `''` for the root) and rebuild.
+Open http://localhost:3000/furniro in your browser.
 
-So that `/furniro/404` and missing pages show the custom 404 page, point your server's error page to `404.html`:
+Build for production
 
-- **Apache** (`.htaccess`): `ErrorDocument 404 /furniro/404.html`
-- **nginx**: `error_page 404 /furniro/404.html;` and `try_files $uri $uri.html $uri/ =404;`
-- Netlify, Vercel, Cloudflare Pages and GitHub Pages pick up `404.html` automatically.
+pnpm build
 
-## Project structure
+The static site is generated in the out/ directory.
 
-```
+Preview the production build
+
+pnpm preview
+
+Open http://localhost:4313/furniro/ to preview the exported site.
+
+Project Structure
+
 src/
-  app/                   layout.tsx (fonts, header, footer, toaster), page.tsx (home), shop/, product/[id]/,
-                         cart/, comparison/, checkout/, contact/,
-                         not-found.tsx, globals.css
-  assets/photos/         product, room and gallery photos (WebP)
-  components/home/       Hero, BrowseRange, OurProducts, Rooms + RoomsSlider, Gallery
-  components/product/    ProductCard (grid card with overlay actions, list row, badges, prices)
-  components/shop/       ShopView (toolbar, filters, results, pagination), useShopQuery (URL state)
-  components/cart/       MiniCart (drawer), CartView (cart page), useCartLines
-  components/compare/    ComparisonView (comparison table)
-  components/checkout/   CheckoutView          components/contact/  ContactView
-  components/forms/      Field, SelectField, TextareaField and a small validate() helper
-  lib/regions.ts         countries and provinces for the checkout form
-  lib/catalog.ts         product-page content (SKU, rating, specs, gallery, reviews) and related products
-  components/layout/     Header (nav, counters, mobile drawer), Footer, NewsletterForm, Logo,
-                         PageBanner (title + breadcrumb), Features (quality / warranty / shipping / support)
-  lib/data.ts            all content: navigation, categories, products, rooms, gallery, footer
-  lib/cart.tsx           cart / wishlist / compare store (React context + localStorage)
-  lib/format.ts          price formatting (Rp) and the basePath helper
-build/                   preview server, zip script, image optimizer
-```
+├── app/                 # Pages, routes, layouts, and global styles
+├── assets/              # Product, room, and gallery images
+├── components/          # Reusable UI components grouped by feature
+└── lib/                 # Product data, cart store, and helper functions
 
-## Customizing
+build/                   # Build, preview, and image-optimization scripts
 
-- **Content and products**: edit `src/lib/data.ts`. Products are a plain array — add, remove or reorder them;
-  each has a `category` from `categoryList`, which drives the Shop filters. `productsPerPage` sets how many the
-  home page shows.
-- **Currency**: change `formatPrice` in `src/lib/format.ts` (e.g. `Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })`).
-- **Colors and fonts**: change the variables in the `@theme` block of `src/app/globals.css`
-  (`--color-primary` is the gold). Fonts are loaded with `next/font` in `src/app/layout.tsx`.
-- **Components**: the mobile menu (Drawer), toasts, buttons and badges come from Hummingbird React. See the
-  [Hummingbird React docs](https://react.hbui.dev/docs/components/overview).
-- **Photos**: replace files in `src/assets/photos/`. To convert new PNG/JPG originals, put them in
-  `design/originals/` and adjust `build/optimize-images.mjs`, then run `node build/optimize-images.mjs`.
-- **Backend**: the cart lives in `src/lib/cart.tsx`; swap its localStorage load/save for your store's API.
+Implementation Notes
 
-## Credits
+Product catalogue content is maintained in src/lib/data.ts.
 
-- Design by UI-UX Expert
-- Icons by [Lucide](https://lucide.dev)
-- Fonts: [Poppins](https://fonts.google.com/specimen/Poppins) and [Montserrat](https://fonts.google.com/specimen/Montserrat)
-- Built by [ThemeWagon](https://themewagon.com)
+Product details and related product information are maintained in src/lib/catalog.ts.
 
-## License
+Cart, wishlist, and comparison state are handled in src/lib/cart.tsx and persisted with browser localStorage.
 
-[MIT](LICENSE)
+Shop filtering and sorting use URL query parameters.
+
+The project supports static export through the Next.js build configuration.
+
+Current Scope and Limitations
+
+This repository is a frontend demonstration project.
+
+Cart, wishlist, and comparison data are stored in the browser.
+
+Checkout is a demonstration flow; it does not process payments or create real orders.
+
+The contact form is a demonstration and is not connected to a backend.
+
+No production database, authentication system, or payment gateway is included.
+
+What I'm Practising
+
+Building and understanding applications with Next.js and TypeScript.
+
+Organising reusable components by feature.
+
+Working with product data and dynamic product pages.
+
+Managing client-side state and browser storage.
+
+Implementing URL-driven filtering, sorting, and pagination.
+
+Creating responsive user interfaces.
+
+Preparing a frontend for static deployment.
+
+Credits and Attribution
+
+The starting design and template are based on the free Furniro template by ThemeWagon, with design by UI-UX Expert.
+
+Icons: Lucide — https://lucide.dev/
+
+Fonts: Poppins and Montserrat — https://fonts.google.com/
+
+UI components: Hummingbird React — https://react.hbui.dev/
+
+This project retains the original template attribution. Any future customisations or additional features should be described separately and accurately.
+
+License
+
+This project is distributed under the MIT License. See the LICENSE file for details.
